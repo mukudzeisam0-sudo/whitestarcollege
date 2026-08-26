@@ -147,9 +147,6 @@ function Home() {
             <p>
               <a href="https://wa.me/263714067951" target="_blank" rel="noopener noreferrer">
                 WhatsApp 0714067951
-              </a><br />
-              <a href="https://wa.me/263775240473" target="_blank" rel="noopener noreferrer">
-                WhatsApp 0775240473
               </a>
             </p>
           </div>
