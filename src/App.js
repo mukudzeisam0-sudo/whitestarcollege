@@ -6,7 +6,6 @@ import Apply from "./pages/Apply";
 import About from "./pages/About";
 import Gallery from "./pages/Gallery";
 import RequirementsForm from "./pages/RequirementsForm";
-import Logo from "./components/Logo"; 
 import "./App.css";
 import MSDMSection from "./components/MSDMSection";
 
