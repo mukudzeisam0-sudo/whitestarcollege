@@ -1,60 +1,136 @@
+import dotenv from "dotenv";
+
+dotenv.config({ path: ".env.local" });
+
+
 import nodemailer from "nodemailer";
 
 export default async function handler(req, res) {
-  if (req.method === "POST") {
-    const { name, email, program, message } = req.body;
-    const confirmationCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-    console.log("Application received:", { name, email, program, message, confirmationCode });
-
-    try {
-      const transporter = nodemailer.createTransport({
-        host: "smtp.gmail.com",
-        port: 465,
-        secure: true,
-        auth: {
-          user: process.env.GMAIL_USER,
-          pass: process.env.GMAIL_PASS,
-        },
-      });
-
-      // ✅ Auto‑reply to applicant
-      await transporter.sendMail({
-        from: process.env.GMAIL_USER,
-        to: email,
-        subject: "Application Confirmation – White Star College Nyanga",
-        html: `
-          <div style="font-family:Arial, sans-serif; color:#333;">
-            <h2 style="color:#002b5c;">White Star College Nyanga</h2>
-            <p>Dear ${name},</p>
-            <p>We are pleased to confirm your application to <strong>White Star College Nyanga</strong> for the <strong>${program}</strong> program.</p>
-            <p>Your confirmation code is: <strong style="color:#d32f2f;">${confirmationCode}</strong></p>
-            <p>By receiving this code, you are officially confirmed to join the school. Please come to the campus on <strong>Orientation Day</strong> as scheduled by the Admissions Office For more info directly contact this number 0711995764.</p>
-            <p>Our team will provide further details and guidance during orientation.</p>
-            <br/>
-            <p style="color:#555;">Best regards,<br/>Admissions Office</p>
-          </div>
-        `,
-      });
-
-      // ✅ Notification email to school
-      await transporter.sendMail({
-        from: process.env.GMAIL_USER,
-        to: process.env.GMAIL_USER,
-        subject: `New Application from ${name}`,
-        text: `Name: ${name}
-Email: ${email}
-Program: ${program}
-Message: ${message}
-Confirmation Code: ${confirmationCode}`,
-      });
-
-      res.status(200).json({ message: "Application submitted successfully!" });
-    } catch (err) {
-      console.error("Nodemailer error:", err);
-      res.status(500).json({ error: "Error sending application" });
-    }
-  } else {
-    res.status(405).json({ error: "Method not allowed" });
+  // Only accept POST requests
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      success: false,
+      message: "Only POST requests are allowed."
+    });
   }
+
+  try {
+    // Read application details
+    const { name, email, program, message } = req.body || {};
+
+    // Validate required information
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof program !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !program.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please complete all required fields."
+      });
+    }
+
+    // Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email.trim())) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid email address."
+      });
+    }
+
+    // Check email credentials
+    const gmailUser = process.env.GMAIL_USER;
+    const gmailPass = process.env.GMAIL_PASS;
+    console.log("Gmail configuration check:", {
+  userLoaded: Boolean(gmailUser),
+  passwordLoaded: Boolean(gmailPass)
+});
+
+    if (!gmailUser || !gmailPass) {
+      throw new Error("Gmail environment variables are missing.");
+    }
+
+    // Generate application reference
+    const confirmationCode = Math.floor(
+      100000 + Math.random() * 900000
+    ).toString();
+
+    // Configure Gmail transporter
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: gmailUser,
+        pass: gmailPass
+      }
+    });
+
+    // Send application notification to college
+    await transporter.sendMail({
+      from: gmailUser,
+      to: gmailUser,
+      replyTo: email.trim(),
+      subject: `New Application - ${name.trim()}`,
+      text: `
+WHITE STAR COLLEGE - NEW APPLICATION
+
+Applicant Name: ${name.trim()}
+Applicant Email: ${email.trim()}
+Programme: ${program.trim()}
+Message: ${message || "No additional message"}
+
+Application Reference: ${confirmationCode}
+      `
+    });
+
+    // Send confirmation to applicant
+    await transporter.sendMail({
+      from: gmailUser,
+      to: email.trim(),
+      subject: "White Star College - Application Received",
+      text: `
+Dear ${name.trim()},
+
+Thank you for applying to White Star College Nyanga.
+
+We have successfully received your application.
+
+Your application reference number is:
+${confirmationCode}
+
+Our Admissions Office will review your application
+and contact you regarding the next steps.
+
+Please note that this confirmation does not constitute
+an offer of admission.
+
+Best regards,
+White Star College
+Admissions Office
+      `
+    });
+
+    // Successful response
+    return res.status(200).json({
+      success: true,
+      message: "Your application has been submitted successfully!",
+      reference: confirmationCode
+    });
+
+} catch (error) {
+  console.error("APPLICATION ERROR:", error);
+
+  return res.status(500).json({
+    success: false,
+    message: error.message || "Unknown server error"
+  });
 }
+  }
+

@@ -8,7 +8,8 @@ import Gallery from "./pages/Gallery";
 import RequirementsForm from "./pages/RequirementsForm";
 import Logo from "./components/Logo"; 
 import "./App.css";
-import Footer from "./components/Footer";
+import MSDMSection from "./components/MSDMSection";
+
 
 function App() {
   return (
@@ -26,11 +27,12 @@ function App() {
           <Route path="/requirements" element={<RequirementsForm />} />
         </Routes>
 
-        {/* ✅ MSM Logo watermark at bottom */}
-        <Logo />
 
-        {/* ✅ Footer */}
-        <Footer />
+      
+
+        
+      <MSDMSection />
+
       </div>
     </Router>
   );

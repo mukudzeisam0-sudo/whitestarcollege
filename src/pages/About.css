@@ -1,0 +1,488 @@
+
+/* ==========================================
+   WHITE STAR COLLEGE - ABOUT PAGE
+   Premium Institutional Design
+========================================== */
+
+.about-page {
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: #172b43;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.about-hero {
+  min-height: 430px;
+  padding: 80px 7%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    #06182c,
+    #092c4d,
+    #06182c
+  );
+}
+
+.about-hero-content {
+  max-width: 850px;
+}
+
+.about-eyebrow {
+  color: #e9bb54;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.about-hero h1 {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 75px);
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.about-hero h1 span {
+  color: #e9bb54;
+  font-style: italic;
+}
+
+.about-hero p {
+  max-width: 600px;
+  margin: auto;
+  color: rgba(255,255,255,0.75);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-hero-line {
+  width: 65px;
+  height: 3px;
+  background: #e9bb54;
+  margin: 35px auto 0;
+}
+
+/* INTRODUCTION */
+
+.about-introduction {
+  max-width: 1250px;
+  margin: auto;
+  padding: 110px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-section-label {
+  display: block;
+  color: #b58b35;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.about-intro-label h2,
+.about-profile-heading h2,
+.about-leader-content h2,
+.about-cta h2 {
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 47px);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.about-intro-label h2 span,
+.about-leader-content h2 span,
+.about-cta h2 span {
+  display: block;
+  color: #b58b35;
+  font-style: italic;
+}
+
+.about-intro-text p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0 0 20px;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+  padding: 14px 0;
+  color: #a57c2e;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.about-link:hover {
+  color: #09233f;
+}
+
+/* COLLEGE PROFILE */
+
+.about-profile {
+  padding: 100px 7%;
+  background: #f5f7fa;
+}
+
+.about-profile-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.about-profile-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 20px;
+}
+
+.about-facts {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.about-fact-card {
+  padding: 35px 25px;
+  min-height: 230px;
+  background: #ffffff;
+  border-bottom: 3px solid transparent;
+  transition: transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-fact-card:hover {
+  transform: translateY(-7px);
+  border-bottom-color: #e9bb54;
+  box-shadow: 0 15px 35px rgba(9,35,63,0.08);
+}
+
+.about-fact-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #09233f;
+  color: #e9bb54;
+  font-size: 19px;
+  margin-bottom: 23px;
+}
+
+.about-fact-card > span {
+  display: block;
+  color: #9aa5b2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-fact-card strong {
+  display: block;
+  margin: 12px 0;
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.about-fact-card p {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* EDUCATIONAL APPROACH */
+
+.about-approach {
+  padding: 105px 7%;
+  background: #ffffff;
+}
+
+.about-pillars {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-pillar {
+  position: relative;
+  padding: 38px 30px;
+  min-height: 270px;
+  border: 1px solid #edf0f4;
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-pillar:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(9,35,63,0.07);
+}
+
+.about-pillar-number {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: #e3e8ee;
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.about-pillar-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #09233f;
+  color: #e9bb54;
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.about-pillar h3 {
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.about-pillar p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* LEADERSHIP */
+
+.about-leadership {
+  padding: 110px 7%;
+  background: #09233f;
+}
+
+.about-leadership-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.about-leader-visual {
+  min-height: 390px;
+  background: linear-gradient(
+    145deg,
+    #123c60,
+    #06182c
+  );
+  border: 1px solid rgba(233,187,84,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.about-leader-monogram {
+  width: 180px;
+  height: 180px;
+  border: 2px solid #e9bb54;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #e9bb54;
+}
+
+.about-leader-monogram svg {
+  font-size: 55px;
+}
+
+.about-leader-monogram span {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 5px;
+}
+
+.about-leader-caption {
+  color: #e9bb54;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.about-leader-content .about-section-label {
+  color: #e9bb54;
+}
+
+.about-leader-content h2 {
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.about-leader-content h2 span {
+  color: #e9bb54;
+}
+
+.about-leader-content h3 {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.about-leader-content p {
+  color: rgba(255,255,255,0.72);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-leader-divider {
+  width: 55px;
+  height: 2px;
+  background: #e9bb54;
+  margin: 30px 0 20px;
+}
+
+.about-leader-role {
+  color: #e9bb54;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* CALL TO ACTION */
+
+.about-cta {
+  padding: 100px 7%;
+  text-align: center;
+  background: #f5f7fa;
+}
+
+.about-cta h2 {
+  margin-bottom: 20px;
+}
+
+.about-cta p {
+  max-width: 620px;
+  margin: 0 auto 35px;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 17px 28px;
+  background: #09233f;
+  color: #ffffff;
+  border: 1px solid #09233f;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.about-cta-button:hover {
+  background: #e9bb54;
+  border-color: #e9bb54;
+  color: #09233f;
+  transform: translateY(-4px);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .about-introduction {
+    gap: 40px;
+  }
+
+  .about-leadership-inner {
+    gap: 45px;
+  }
+
+  .about-leader-visual {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-hero {
+    min-height: 360px;
+    padding: 65px 6%;
+  }
+
+  .about-introduction {
+    padding: 75px 6%;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-profile,
+  .about-approach {
+    padding: 75px 6%;
+  }
+
+  .about-facts,
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .about-leadership {
+    padding: 75px 6%;
+  }
+
+  .about-leadership-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-leader-visual {
+    min-height: 300px;
+  }
+
+  .about-cta {
+    padding: 75px 6%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

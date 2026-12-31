@@ -1,0 +1,353 @@
+
+.msdm-section {
+  width: 100%;
+  padding: 75px 20px;
+  background: #071426;
+  color: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.msdm-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* Company header */
+
+.msdm-header {
+  text-align: center;
+  padding: 55px 20px;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #07182d,
+    #123d70,
+    #07182d
+  );
+  border: 1px solid rgba(85, 168, 255, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.msdm-logo {
+  font-size: 65px;
+  font-weight: 900;
+  letter-spacing: 9px;
+  color: #55a8ff;
+  text-shadow: 0 0 20px rgba(85, 168, 255, 0.7);
+}
+
+.msdm-header h2 {
+  font-size: 21px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin: 20px 0;
+}
+
+.msdm-badge {
+  display: inline-block;
+  background: #174d3a;
+  color: #9cf2c7;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.msdm-header p {
+  color: #d1dceb;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 20px auto 0;
+}
+
+/* Services */
+
+.msdm-services {
+  padding: 65px 0;
+  text-align: center;
+}
+
+.msdm-services > h2 {
+  font-size: 32px;
+  color: #55a8ff;
+}
+
+.msdm-subtitle {
+  color: #aabbd0;
+  margin-bottom: 35px;
+}
+
+.msdm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.msdm-card {
+  background: #10243d;
+  border: 1px solid #244568;
+  border-radius: 16px;
+  padding: 30px 20px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.msdm-card:hover {
+  transform: translateY(-6px);
+  border-color: #55a8ff;
+}
+
+.msdm-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.msdm-card h3 {
+  color: #ffffff;
+  font-size: 19px;
+}
+
+.msdm-card p {
+  color: #b8c7d9;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* Contact */
+
+.msdm-contact {
+  text-align: center;
+  background: linear-gradient(135deg, #102c4c, #07182d);
+  border: 1px solid #244568;
+  border-radius: 20px;
+  padding: 45px 20px;
+}
+
+.msdm-contact h2 {
+  color: #55a8ff;
+  font-size: 28px;
+}
+
+.msdm-contact > p {
+  color: #c4d2e2;
+  line-height: 1.7;
+}
+
+.msdm-contact-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 30px 0;
+}
+
+.msdm-contact-buttons a {
+  display: inline-block;
+  background: #1765a5;
+  color: white;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.msdm-contact-buttons a:hover {
+  background: #398fe0;
+  transform: translateY(-3px);
+}
+
+.msdm-contact-details {
+  color: #d1dceb;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Developer credit */
+
+.msdm-credit {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid #244568;
+}
+
+.msdm-credit p {
+  color: #55a8ff;
+  font-weight: bold;
+}
+
+.msdm-credit span {
+  color: #8297b0;
+  font-size: 12px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+
+  .msdm-section {
+    padding: 45px 15px;
+  }
+
+  .msdm-logo {
+    font-size: 48px;
+  }
+
+  .msdm-header h2 {
+    font-size: 16px;
+  }
+
+  .msdm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .msdm-contact h2 {
+    font-size: 23px;
+  }
+
+  .msdm-contact-buttons {
+    flex-direction: column;
+  }
+
+  .msdm-contact-buttons a {
+    width: auto;
+  }
+
+}
+
+/* Professional animated MSDM icons */
+
+.msdm-brand-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  border: 1px solid #3988e8;
+  border-radius: 22px;
+  color: #55a8ff;
+  background: rgba(85, 168, 255, 0.08);
+  box-shadow: 0 0 25px rgba(85, 168, 255, 0.15);
+  animation: msdmFloat 3s ease-in-out infinite;
+}
+
+.msdm-sparkle {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  color: #8cc9ff;
+  animation: msdmSparkle 2s ease-in-out infinite;
+}
+
+.msdm-icon-wrapper {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  color: #55a8ff;
+  background: linear-gradient(
+    135deg,
+    rgba(85, 168, 255, 0.15),
+    rgba(20, 70, 120, 0.3)
+  );
+  border: 1px solid rgba(85, 168, 255, 0.25);
+  transition: all 0.4s ease;
+}
+
+.msdm-service-icon {
+  filter: drop-shadow(0 0 8px rgba(85, 168, 255, 0.4));
+  transition: transform 0.4s ease;
+}
+
+.msdm-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.msdm-card:hover {
+  transform: translateY(-9px);
+  border-color: #55a8ff;
+  box-shadow: 0 12px 35px rgba(0, 120, 255, 0.15);
+}
+
+.msdm-card:hover .msdm-icon-wrapper {
+  background: rgba(45, 135, 230, 0.2);
+  box-shadow: 0 0 25px rgba(85, 168, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.msdm-card:hover .msdm-service-icon {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.msdm-arrow {
+  color: #55a8ff;
+  opacity: 0.6;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.msdm-card:hover .msdm-arrow {
+  opacity: 1;
+  transform: translate(4px, -4px);
+}
+
+.msdm-contact-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.msdm-contact-buttons a svg {
+  transition: transform 0.3s ease;
+}
+
+.msdm-contact-buttons a:hover svg {
+  transform: scale(1.2);
+}
+
+@keyframes msdmFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes msdmSparkle {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.8) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msdm-brand-icon,
+  .msdm-sparkle {
+    animation: none;
+  }
+
+  .msdm-card,
+  .msdm-service-icon,
+  .msdm-icon-wrapper {
+    transition: none;
+  }
+}

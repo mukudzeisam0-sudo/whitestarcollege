@@ -1,55 +1,113 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom"; // ✅ use NavLink instead of Link
+
+import React, { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const closeMenu = () => setIsOpen(false);
+
+  const links = [
+    { name: "Home", path: "/", end: true },
+    { name: "Apply", path: "/apply" },
+    { name: "About", path: "/about" },
+    { name: "Gallery", path: "/gallery" },
+    { name: "Requirements", path: "/requirements" },
+  ];
 
   return (
-    <nav className="navbar">
-      <div className="logo-container">
-        <img
-          src="/pictures/IMG-20260814-WA0010.jpg"
-          alt="White Star College Logo"
-          className="logo"
-        />
-        <h1 className="college-name">White Star College Nyanga</h1>
-      </div>
+    <header className={`site-header ${scrolled ? "scrolled" : ""}`}>
+      <nav className="navbar">
+        <NavLink to="/" className="logo-container" onClick={closeMenu}>
+          <div className="logo-frame">
+            <img
+              src="/pictures/IMG-20260814-WA0010.jpg"
+              alt="White Star College crest"
+              className="logo"
+            />
+          </div>
 
-      <div className="hamburger" onClick={() => setIsOpen(!isOpen)}>
-        <span className="bar"></span>
-        <span className="bar"></span>
-        <span className="bar"></span>
-      </div>
+          <div className="brand-text">
+            <span className="college-name">
+              White Star College
+            </span>
+            <span className="brand-location">
+              NYANGA, ZIMBABWE
+            </span>
+          </div>
+        </NavLink>
 
-      <ul className={isOpen ? "nav-links open" : "nav-links"}>
-        <li>
-          <NavLink to="/" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "active" : ""}>
-            Home
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/apply" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "active" : ""}>
-            Apply
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/about" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "active" : ""}>
-            About
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/gallery" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "active" : ""}>
-            Gallery
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/requirements" onClick={() => setIsOpen(false)} className={({ isActive }) => isActive ? "active" : ""}>
-            Requirements
-          </NavLink>
-        </li>
-      </ul>
-    </nav>
+        <button
+          className={`hamburger ${isOpen ? "active" : ""}`}
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="main-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul
+          id="main-navigation"
+          className={`nav-links ${isOpen ? "open" : ""}`}
+        >
+          {links.map((link) => (
+            <li key={link.path}>
+              <NavLink
+                to={link.path}
+                end={link.end}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  isActive ? "nav-item active" : "nav-item"
+                }
+              >
+                {link.name}
+              </NavLink>
+            </li>
+          ))}
+
+          <li className="mobile-admission">
+            <NavLink to="/apply" onClick={closeMenu}>
+              Begin Admission <span>↗</span>
+            </NavLink>
+          </li>
+        </ul>
+
+        <NavLink to="/apply" className="nav-cta">
+          Apply Now <span>↗</span>
+        </NavLink>
+      </nav>
+    </header>
   );
 }
 

@@ -6,9 +6,3 @@
   z-index: -1; /* keeps it behind content */
 }
 
-.footer-logo {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%; /* makes it circular */
-  opacity: 0.1;       /* watermark effect */
-}

@@ -1,35 +1,191 @@
+
+/* ==========================================
+   WHITE STAR COLLEGE
+   ADMISSIONS REQUIREMENTS
+========================================== */
+
 .requirements-page {
-  max-width: 1200px;
-  margin: 50px auto;
-  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: #172b43;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.requirements-page h2 {
-  font-size: 2rem;
-  color: #002147;
-  margin-bottom: 30px;
+.requirements-page * {
+  box-sizing: border-box;
+}
+
+/* HERO */
+
+.requirements-hero {
+  min-height: 420px;
+  padding: 85px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #06182c, #123a5d, #06182c);
+}
+
+.requirements-hero-content {
+  max-width: 800px;
+}
+
+.requirements-eyebrow {
+  color: #e9bb54;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.requirements-hero h1 {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.requirements-hero h1 span {
+  color: #e9bb54;
+  font-style: italic;
+}
+
+.requirements-hero p {
+  max-width: 600px;
+  margin: auto;
+  color: rgba(255,255,255,0.76);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.requirements-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+  padding: 16px 25px;
+  background: #e9bb54;
+  color: #09233f;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.requirements-hero-button:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* INTRODUCTION */
+
+.requirements-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 90px 7% 45px;
+  text-align: center;
+}
+
+.requirements-label {
+  display: block;
+  color: #b58b35;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.requirements-intro h2,
+.requirements-section-heading h2,
+.preparation-heading h2,
+.boarding-information h2,
+.requirements-cta h2 {
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.25;
+  margin: 0 0 18px;
+}
+
+.requirements-intro p,
+.requirements-section-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* REQUIREMENT CARDS */
+
+.requirements-categories {
+  padding: 35px 7% 100px;
 }
 
 .requirements-grid {
+  max-width: 1250px;
+  margin: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
-  padding: 0 20px;
 }
 
 .requirement-card {
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-  padding: 20px;
-  text-align: left;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e9edf2;
+  border-bottom: 4px solid #09233f;
+  box-shadow: 0 8px 30px rgba(9,35,63,0.045);
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.requirement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(9,35,63,0.09);
+}
+
+.requirement-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.requirement-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #09233f;
+  color: #e9bb54;
+  font-size: 22px;
+}
+
+.requirement-number {
+  color: #dce3ea;
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.requirement-subtitle {
+  color: #b58b35;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .requirement-card h3 {
-  font-size: 1.2rem;
-  color: #002147;
-  margin-bottom: 10px;
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 12px 0 20px;
+}
+
+.requirement-divider {
+  height: 1px;
+  background: #e9edf2;
+  margin-bottom: 20px;
 }
 
 .requirement-card ul {
@@ -39,26 +195,329 @@
 }
 
 .requirement-card li {
-  font-size: 0.95rem;
-  color: #555;
-  margin-bottom: 6px;
-  padding-left: 12px;
-  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f5;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.requirement-card li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
-  color: #f0c040;
+.requirement-card li svg {
+  flex-shrink: 0;
+  color: #b58b35;
+  margin-top: 3px;
+  font-size: 12px;
 }
-.orientation-note {
-  margin-top: 40px;
-  padding: 15px;
-  background: #f8f9fa;
-  border-left: 4px solid #f0c040;
-  border-radius: 8px;
-  font-size: 1rem;
-  color: #002147;
+
+.requirement-apply-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  color: #a57c2e;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.requirement-apply-link:hover {
+  color: #09233f;
+}
+
+/* ADDITIONAL DOCUMENTS */
+
+.additional-documents {
+  padding: 100px 7%;
+  background: #f5f7fa;
+}
+
+.requirements-section-heading {
+  max-width: 750px;
+  margin: 0 auto 50px;
   text-align: center;
+}
+
+.documents-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.document-card {
+  padding: 30px 25px;
+  background: #ffffff;
+  border: 1px solid #edf0f4;
+  transition: transform 0.3s ease;
+}
+
+.document-card:hover {
+  transform: translateY(-5px);
+}
+
+.document-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #09233f;
+  color: #e9bb54;
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.document-card h3 {
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.document-card p {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* PREPARATION CHECKLIST */
+
+.admission-preparation {
+  padding: 100px 7%;
+  background: #ffffff;
+}
+
+.preparation-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.preparation-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.preparation-list {
+  border-top: 1px solid #e9edf2;
+}
+
+.preparation-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e9edf2;
+}
+
+.preparation-number {
+  color: #b58b35;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.preparation-item > svg {
+  flex-shrink: 0;
+  color: #b58b35;
+  font-size: 15px;
+}
+
+.preparation-item p {
+  color: #53677e;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* BOARDING INFORMATION */
+
+.boarding-information {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 45px;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  background: #09233f;
+}
+
+.boarding-information-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #e9bb54;
+  color: #09233f;
+  font-size: 25px;
+}
+
+.boarding-information .requirements-label {
+  color: #e9bb54;
+}
+
+.boarding-information h2 {
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.boarding-information p {
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ORIENTATION NOTE */
+
+.orientation-note {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  background: #fffaf0;
+  border-left: 4px solid #d7aa48;
+}
+
+.orientation-icon {
+  color: #b58b35;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.orientation-note h3 {
+  color: #09233f;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.orientation-note p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* FINAL CTA */
+
+.requirements-cta {
+  padding: 100px 7%;
+  text-align: center;
+  background: #f5f7fa;
+}
+
+.requirements-cta h2 {
+  margin-bottom: 20px;
+}
+
+.requirements-cta p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.requirements-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 17px 27px;
+  background: #09233f;
+  color: #ffffff;
+  border: 1px solid #09233f;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.requirements-cta-button:hover {
+  background: #e9bb54;
+  border-color: #e9bb54;
+  color: #09233f;
+  transform: translateY(-4px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .documents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preparation-inner {
+    gap: 35px;
+  }
+
+  .boarding-information,
+  .orientation-note {
+    margin-left: 6%;
+    margin-right: 6%;
+  }
+}
+
+@media (max-width: 650px) {
+  .requirements-hero {
+    min-height: 360px;
+    padding: 65px 6%;
+  }
+
+  .requirements-intro {
+    padding: 70px 6% 35px;
+  }
+
+  .requirements-categories,
+  .additional-documents,
+  .admission-preparation {
+    padding: 70px 6%;
+  }
+
+  .requirements-grid,
+  .documents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .requirement-card {
+    padding: 28px 23px;
+  }
+
+  .preparation-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .boarding-information {
+    padding: 30px 23px;
+    flex-direction: column;
+    margin-bottom: 60px;
+  }
+
+  .orientation-note {
+    padding: 23px;
+    margin-bottom: 60px;
+  }
+
+  .requirements-cta {
+    padding: 75px 6%;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .requirements-page *,
+  .requirements-page *::before,
+  .requirements-page *::after {
+    transition: none !important;
+  }
 }
